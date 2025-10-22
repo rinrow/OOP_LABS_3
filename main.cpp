@@ -8,8 +8,9 @@ using namespace std;
 
 void delFigure(Figure** figures, int &n, int index) {
     if (index < 0 || index >= n) {
-        return;
+        throw logic_error("Индекс не может быть отрицательным!");
     }
+    delete figures[index];
     for (int i = index; i < n - 1; ++i) {
         figures[i] = figures[i + 1];
     }
@@ -29,7 +30,7 @@ void printAllFigures(Figure** figures, int n) {
     cout << "\n=== ИНФОРМАЦИЯ О ВСЕХ ФИГУРАХ ===\n";
     for (int i = 0; i < n; ++i) {
         cout << "Фигура #" << i + 1 << ":\n";
-        cout << "Точки:\n" << *figures[i] << "\n"; // пример полиморфизма
+        cout << "Точки:\n" << *figures[i] << "\n"; 
         
         Point center = figures[i]->centre();
         cout << "Геометрический центр: (" << center.x << ", " << center.y << ")" << endl;
@@ -49,7 +50,7 @@ void program() {
     cout << "Введите количество 8 угольников\n"; 
     cin >> sizes[2];
     int n = sizes[0] + sizes[1] + sizes[2];
-    Figure **figures = (Figure **)malloc(sizeof(Figure *) * n);
+    Figure **figures = new Figure*[n];
     int ind = 0;
     cout << "Введите 5 угольники. Точки вводятся по часовой стрелке\n"; 
     for(int i = 0; i < sizes[0]; i++) {
@@ -88,6 +89,10 @@ void program() {
             cout << "Результат - " << (*figures[i] == *figures[j]) << "\n\n"; // переопределенная функция сравнения
         }
     }
+    for(int i = 0; i < n; ++i) {
+        delete figures[i];
+    }
+    delete figures;
 }
 
 int main() {
