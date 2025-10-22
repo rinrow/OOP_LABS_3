@@ -8,7 +8,7 @@ using namespace std;
 
 void delFigure(Figure** figures, int &n, int index) {
     if (index < 0 || index >= n) {
-        throw logic_error("Индекс не может быть отрицательным!");
+        throw out_of_range("Индекс вышел за границу");
     }
     delete figures[index];
     for (int i = index; i < n - 1; ++i) {
@@ -76,6 +76,7 @@ void program() {
     cout << "ОБЩАЯ ПЛОЩАДЬ ВСЕХ ФИГУР: " << totArea(figures, n) << endl;
 
     delFigure(figures, n, 0);
+    // delFigure(figures, n, -1); // Выход за границу
 
     cout << "После удаления фигуры по индексу 0\n";
     printAllFigures(figures, n);
